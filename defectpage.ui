@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DefectPage</class>
+ <widget class="QWidget" name="DefectPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1160</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#DefectPage { background-color: #f5f7fb; }
+QGroupBox {
+    font: bold 10.5pt &quot;Microsoft YaHei UI&quot;;
+    color: #1f3a5f;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 14px;
+    padding-top: 10px;
+    background-color: #ffffff;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 4px;
+}
+QPushButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font: 10pt &quot;Microsoft YaHei UI&quot;;
+}
+QPushButton:hover { background-color: #3b82f6; }
+QPushButton:pressed { background-color: #1d4ed8; }
+QPushButton:disabled { background-color: #94a3b8; }
+QPushButton#btnBatch { background-color: #7c3aed; }
+QPushButton#btnBatch:hover { background-color: #8b5cf6; }
+QLabel { font: 10pt &quot;Microsoft YaHei UI&quot;; color: #334155; }
+QLabel#lblResult { font: bold 14pt &quot;Microsoft YaHei UI&quot;; }
+QLabel#lblDetail { font: 9.5pt &quot;Consolas&quot;; color: #475569; }
+QLabel#lblBatch { font: 9.5pt &quot;Microsoft YaHei UI&quot;; color: #334155; }
+QLabel#infoLabel { color: #475569; font: 9.5pt &quot;Microsoft YaHei UI&quot;; padding: 2px; }</string>
+  </property>
+  <layout class="QHBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>14</number>
+   </property>
+   <property name="topMargin">
+    <number>12</number>
+   </property>
+   <property name="rightMargin">
+    <number>14</number>
+   </property>
+   <property name="bottomMargin">
+    <number>12</number>
+   </property>
+   <item>
+    <layout class="QVBoxLayout" name="viewLayout">
+     <property name="spacing">
+      <number>6</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="imageLabel">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>1</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>480</width>
+         <height>420</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>点击右侧「打开图片」加载缺陷样本照片进行检测</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="infoLabel">
+       <property name="text">
+        <string>就绪</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="minimumSize">
+      <size>
+       <width>380</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>400</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="horizontalScrollBarPolicy">
+      <enum>Qt::ScrollBarAlwaysOff</enum>
+     </property>
+     <widget class="QWidget" name="panel">
+      <layout class="QVBoxLayout" name="panelLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>2</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>2</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QGroupBox" name="groupSource">
+         <property name="title">
+          <string>图像来源</string>
+         </property>
+         <layout class="QVBoxLayout" name="sourceLayout">
+          <item>
+           <widget class="QPushButton" name="btnOpen">
+            <property name="text">
+             <string>打开图片</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblModelHint">
+            <property name="text">
+             <string>传统视觉（无神经网络）：纹理能量定位工件 → 二次曲面去光照 → 残差/轮廓缺失提取缺陷 → 特征规则分类。</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupResult">
+         <property name="title">
+          <string>检测结果</string>
+         </property>
+         <layout class="QVBoxLayout" name="resultLayout">
+          <item>
+           <widget class="QLabel" name="lblResult">
+            <property name="text">
+             <string>等待检测</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblDetail">
+            <property name="text">
+             <string>—</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBatch">
+         <property name="title">
+          <string>批量评测（自带数据集）</string>
+         </property>
+         <layout class="QVBoxLayout" name="batchLayout">
+          <item>
+           <widget class="QPushButton" name="btnBatch">
+            <property name="text">
+             <string>评测 samples 目录下的 61 张样本</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblBatch">
+            <property name="text">
+             <string>评测结果：—</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupTip">
+         <property name="title">
+          <string>说明</string>
+         </property>
+         <layout class="QVBoxLayout" name="tipLayout">
+          <item>
+           <widget class="QLabel" name="tipLabel">
+            <property name="text">
+             <string>缺陷类别：划痕（细长暗缺陷）、污点（团块暗缺陷）、小孔（小圆暗点）、缺角（边缘小缺口）、破损（长裂口/大缺口）。当前规则版对缺角识别偏弱，可继续调参或收集更多样本改进。</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="panelSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

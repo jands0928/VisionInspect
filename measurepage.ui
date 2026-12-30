@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MeasurePage</class>
+ <widget class="QWidget" name="MeasurePage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1160</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#MeasurePage { background-color: #f5f7fb; }
+QGroupBox {
+    font: bold 10.5pt &quot;Microsoft YaHei UI&quot;;
+    color: #1f3a5f;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 14px;
+    padding-top: 10px;
+    background-color: #ffffff;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 4px;
+}
+QPushButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font: 10pt &quot;Microsoft YaHei UI&quot;;
+}
+QPushButton:hover { background-color: #3b82f6; }
+QPushButton:pressed { background-color: #1d4ed8; }
+QPushButton:disabled { background-color: #94a3b8; }
+QPushButton#btnJudge { background-color: #7c3aed; }
+QPushButton#btnJudge:hover { background-color: #8b5cf6; }
+QLabel { font: 10pt &quot;Microsoft YaHei UI&quot;; color: #334155; }
+QLabel#lblScaleInfo { font: bold 10pt &quot;Microsoft YaHei UI&quot;; color: #0f766e; }
+QLabel#lblSummary { font: bold 10pt &quot;Microsoft YaHei UI&quot;; color: #1f3a5f; }
+QSlider::groove:horizontal { height: 6px; background: #e2e8f0; border-radius: 3px; }
+QSlider::sub-page:horizontal { background: #2563eb; border-radius: 3px; }
+QSlider::handle:horizontal {
+    width: 14px; height: 14px; margin: -5px 0;
+    border-radius: 7px; background: #2563eb;
+}
+QDoubleSpinBox {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font: 10pt &quot;Microsoft YaHei UI&quot;;
+    background: #ffffff;
+}
+QTableWidget {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background: #f8fafc;
+    gridline-color: #e2e8f0;
+    font: 9pt &quot;Microsoft YaHei UI&quot;;
+    selection-background-color: #dbeafe;
+    selection-color: #1e293b;
+}
+QHeaderView::section {
+    background: #e2e8f0;
+    border: none;
+    padding: 4px 3px;
+    font: bold 9pt &quot;Microsoft YaHei UI&quot;;
+    color: #1f3a5f;
+}</string>
+  </property>
+  <layout class="QHBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>14</number>
+   </property>
+   <property name="topMargin">
+    <number>12</number>
+   </property>
+   <property name="rightMargin">
+    <number>14</number>
+   </property>
+   <property name="bottomMargin">
+    <number>12</number>
+   </property>
+   <item>
+    <layout class="QVBoxLayout" name="viewLayout">
+     <property name="spacing">
+      <number>6</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="imageLabel">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>1</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>480</width>
+         <height>420</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>点击右侧「打开图片」加载测量图（背景与被测物有明显颜色/明暗差异）</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="infoLabel">
+       <property name="text">
+        <string>就绪</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="minimumSize">
+      <size>
+       <width>390</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>410</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="horizontalScrollBarPolicy">
+      <enum>Qt::ScrollBarAlwaysOff</enum>
+     </property>
+     <widget class="QWidget" name="panel">
+      <layout class="QVBoxLayout" name="panelLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>2</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>2</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QGroupBox" name="groupSource">
+         <property name="title">
+          <string>图像来源</string>
+         </property>
+         <layout class="QVBoxLayout" name="sourceLayout">
+          <item>
+           <widget class="QPushButton" name="btnOpen">
+            <property name="text">
+             <string>打开图片</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblScaleInfo">
+            <property name="text">
+             <string>比例：未标定（请先到「图像与标定」页标定 px/mm）</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupSeg">
+         <property name="title">
+          <string>目标分割</string>
+         </property>
+         <layout class="QVBoxLayout" name="segLayout">
+          <item>
+           <layout class="QHBoxLayout" name="segSliderLayout">
+            <item>
+             <widget class="QLabel" name="labelSeg">
+              <property name="text">
+               <string>分割阈值</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSlider" name="sliderSeg">
+              <property name="minimum">
+               <number>20</number>
+              </property>
+              <property name="maximum">
+               <number>180</number>
+              </property>
+              <property name="value">
+               <number>85</number>
+              </property>
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="labelSegVal">
+              <property name="minimumSize">
+               <size>
+                <width>30</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>85</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblSegHint">
+            <property name="text">
+             <string>按四边背景色相做分割（色相不同或低饱和暗色判为工件）；拖滑块可实时看轮廓变化。</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupResult">
+         <property name="title">
+          <string>测量结果</string>
+         </property>
+         <layout class="QVBoxLayout" name="resultLayout">
+          <item>
+           <widget class="QLabel" name="lblSummary">
+            <property name="text">
+             <string>尚未测量</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="tableResult">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>150</height>
+             </size>
+            </property>
+            <property name="editTriggers">
+             <set>QAbstractItemView::NoEditTriggers</set>
+            </property>
+            <property name="selectionBehavior">
+             <enum>QAbstractItemView::SelectRows</enum>
+            </property>
+            <property name="selectionMode">
+             <enum>QAbstractItemView::SingleSelection</enum>
+            </property>
+            <property name="columnCount">
+             <number>6</number>
+            </property>
+            <column>
+             <property name="text">
+              <string>#</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>类型</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>主尺寸mm</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>次尺寸mm</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>圆度/长宽比</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>判定</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupJudge">
+         <property name="title">
+          <string>公差判定（对表中选中行）</string>
+         </property>
+         <layout class="QVBoxLayout" name="judgeLayout">
+          <item>
+           <layout class="QHBoxLayout" name="nominalLayout">
+            <item>
+             <widget class="QLabel" name="labelNominal">
+              <property name="text">
+               <string>名义主尺寸</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QDoubleSpinBox" name="spinNominal">
+              <property name="decimals">
+               <number>2</number>
+              </property>
+              <property name="minimum">
+               <double>0.100000000000000</double>
+              </property>
+              <property name="maximum">
+               <double>2000.000000000000000</double>
+              </property>
+              <property name="value">
+               <double>25.000000000000000</double>
+              </property>
+              <property name="suffix">
+               <string> mm</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="tolLayout">
+            <item>
+             <widget class="QLabel" name="labelTol">
+              <property name="text">
+               <string>公差 ±</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QDoubleSpinBox" name="spinTol">
+              <property name="decimals">
+               <number>2</number>
+              </property>
+              <property name="minimum">
+               <double>0.010000000000000</double>
+              </property>
+              <property name="maximum">
+               <double>100.000000000000000</double>
+              </property>
+              <property name="value">
+               <double>0.500000000000000</double>
+              </property>
+              <property name="suffix">
+               <string> mm</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnJudge">
+            <property name="text">
+             <string>判定所选行</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupTip">
+         <property name="title">
+          <string>说明</string>
+         </property>
+         <layout class="QVBoxLayout" name="tipLayout">
+          <item>
+           <widget class="QLabel" name="tipLabel">
+            <property name="text">
+             <string>圆形用 fitEllipse 的长短轴平均值作直径，圆度 = 短轴/长轴；矩形用 minAreaRect 取长边/短边。比例读取自「图像与标定」页保存的 px/mm。背景默认按四边颜色估计，换纯白底/彩色底请微调分割阈值。</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="panelSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

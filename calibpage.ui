@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CalibPage</class>
+ <widget class="QWidget" name="CalibPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1160</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#CalibPage { background-color: #f5f7fb; }
+QGroupBox {
+    font: bold 10.5pt &quot;Microsoft YaHei UI&quot;;
+    color: #1f3a5f;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 14px;
+    padding-top: 10px;
+    background-color: #ffffff;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 4px;
+}
+QPushButton {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font: 10pt &quot;Microsoft YaHei UI&quot;;
+}
+QPushButton:hover { background-color: #3b82f6; }
+QPushButton:pressed { background-color: #1d4ed8; }
+QPushButton:disabled { background-color: #94a3b8; }
+QPushButton#btnCamera[on=&quot;true&quot;] { background-color: #dc2626; }
+QPushButton#btnApplyScale { background-color: #0f766e; }
+QPushButton#btnApplyScale:hover { background-color: #14b8a6; }
+QPushButton#btnAutoScale { background-color: #7c3aed; }
+QPushButton#btnAutoScale:hover { background-color: #8b5cf6; }
+QPushButton#btnRunCalib { background-color: #7c3aed; }
+QPushButton#btnRunCalib:hover { background-color: #8b5cf6; }
+QPushButton#btnAddCalib, QPushButton#btnClearCalib { background-color: #475569; padding: 6px 10px; font-size: 9.5pt; }
+QLabel { font: 10pt &quot;Microsoft YaHei UI&quot;; color: #334155; }
+QLabel#lblScale { font: bold 10.5pt &quot;Microsoft YaHei UI&quot;; color: #0f766e; }
+QLabel#lblCalibResult { font: bold 10pt &quot;Microsoft YaHei UI&quot;; }
+QLabel#lblImageInfo { color: #475569; font: 9.5pt &quot;Microsoft YaHei UI&quot;; padding: 2px; }
+QComboBox, QDoubleSpinBox {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font: 10pt &quot;Microsoft YaHei UI&quot;;
+    background: #ffffff;
+}
+QComboBox:focus, QDoubleSpinBox:focus { border-color: #2563eb; }
+QListWidget {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background: #f8fafc;
+    font: 9.5pt &quot;Microsoft YaHei UI&quot;;
+}
+QCheckBox { font: 10pt &quot;Microsoft YaHei UI&quot;; color: #334155; }</string>
+  </property>
+  <layout class="QHBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>14</number>
+   </property>
+   <property name="topMargin">
+    <number>12</number>
+   </property>
+   <property name="rightMargin">
+    <number>14</number>
+   </property>
+   <property name="bottomMargin">
+    <number>12</number>
+   </property>
+   <item>
+    <layout class="QVBoxLayout" name="viewLayout">
+     <property name="spacing">
+      <number>6</number>
+     </property>
+     <item>
+      <widget class="QWidget" name="canvasHost" native="true">
+       <layout class="QVBoxLayout" name="canvasLayout">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lblImageInfo">
+       <property name="text">
+        <string>未加载图像</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="minimumSize">
+      <size>
+       <width>360</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>380</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="horizontalScrollBarPolicy">
+      <enum>Qt::ScrollBarAlwaysOff</enum>
+     </property>
+     <widget class="QWidget" name="panel">
+      <layout class="QVBoxLayout" name="panelLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>2</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>2</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QGroupBox" name="groupSource">
+         <property name="title">
+          <string>图像来源</string>
+         </property>
+         <layout class="QVBoxLayout" name="sourceLayout">
+          <item>
+           <layout class="QHBoxLayout" name="sourceBtnLayout">
+            <item>
+             <widget class="QPushButton" name="btnOpenImage">
+              <property name="text">
+               <string>打开图片</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnCamera">
+              <property name="text">
+               <string>打开摄像头</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupScale">
+         <property name="title">
+          <string>像素当量标定（参照物比例尺）</string>
+         </property>
+         <layout class="QVBoxLayout" name="scaleLayout">
+          <item>
+           <widget class="QLabel" name="lblScaleHint">
+            <property name="text">
+             <string>在左侧图上沿参照物的已知尺寸（硬币直径 / 身份证边长 / A4 边长）拖一条线，选好对应长度后点「计算比例」。</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="presetLayout">
+            <item>
+             <widget class="QLabel" name="labelPreset">
+              <property name="text">
+               <string>参照物</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboPreset">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                <horstretch>1</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="sizeAdjustPolicy">
+               <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+              </property>
+              <property name="minimumContentsLength">
+               <number>6</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="knownLayout">
+            <item>
+             <widget class="QLabel" name="labelKnown">
+              <property name="text">
+               <string>已知长度</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QDoubleSpinBox" name="spinKnownMm">
+              <property name="decimals">
+               <number>2</number>
+              </property>
+              <property name="minimum">
+               <double>1.000000000000000</double>
+              </property>
+              <property name="maximum">
+               <double>2000.000000000000000</double>
+              </property>
+              <property name="value">
+               <double>25.000000000000000</double>
+              </property>
+              <property name="suffix">
+               <string> mm</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblLineLen">
+            <property name="text">
+             <string>线段长度：-- px</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnApplyScale">
+            <property name="text">
+             <string>用当前线段计算比例</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAutoScale">
+            <property name="text">
+             <string>自动识别参照物并计算比例</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblScale">
+            <property name="text">
+             <string>比例：未标定</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupCalib">
+         <property name="title">
+          <string>相机标定（棋盘格）</string>
+         </property>
+         <layout class="QVBoxLayout" name="calibLayout">
+          <item>
+           <widget class="QLabel" name="lblCalibHint">
+            <property name="text">
+             <string>棋盘格：10 列 × 14 行，每格 19 mm，内角点 9×13。添加 10~15 张不同角度/距离照片（长边竖直、方向一致，不要倒拍）后点「执行标定」。最少 3 张。</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="calibBtnLayout">
+            <item>
+             <widget class="QPushButton" name="btnAddCalib">
+              <property name="text">
+               <string>添加标定照片</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnClearCalib">
+              <property name="text">
+               <string>清空</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QListWidget" name="listCalib">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>100</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnRunCalib">
+            <property name="text">
+             <string>执行标定</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblCalibResult">
+            <property name="text">
+             <string>标定状态：未标定</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chkUndistort">
+            <property name="text">
+             <string>预览时校正镜头畸变（undistort）</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupTip">
+         <property name="title">
+          <string>说明</string>
+         </property>
+         <layout class="QVBoxLayout" name="tipLayout">
+          <item>
+           <widget class="QLabel" name="tipLabel">
+            <property name="text">
+             <string>比例尺（px/mm）与相机内参保存在 exe 同目录的 visioninspect.ini，后续几何测量页直接读取使用。参照物要与被测物在同一平面拍摄。</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="panelSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

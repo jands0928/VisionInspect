@@ -1,0 +1,21 @@
+# 构建产物与本地临时文件
+build/
+*.o
+*.obj
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+Makefile*
+.qmake.stash
+*.pro.user
+.qtcreator/
+*.exe
+*.dll
+*.a
+
+# 本机运行生成
+visioninspect.ini
+visioninspect.db
+
+# 样本数据集：含隐私/体积大，不上仓库（需要示例请单独挑选）
+samples/
